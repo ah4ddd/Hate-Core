@@ -16,8 +16,14 @@ info = pygame.display.Info()
 SCREEN_WIDTH, SCREEN_HEIGHT = info.current_w, info.current_h
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT), pygame.FULLSCREEN)
 # Load and scale the background image to fit the screen
-bg_image = pygame.image.load(Assets.BACKGROUND).convert()
-bg_image = pygame.transform.scale(bg_image, (SCREEN_WIDTH, SCREEN_HEIGHT))
+try:
+    bg_image = pygame.image.load(Assets.BACKGROUND).convert()
+    bg_image = pygame.transform.scale(bg_image, (SCREEN_WIDTH, SCREEN_HEIGHT))
+except (FileNotFoundError, pygame.error):
+    print("Warning: Could not load background image, using solid color fallback")
+    bg_image = pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT))
+    bg_image.fill((0, 0, 0))  # Black background
+
 pygame.display.set_caption("HATE-CORE by Ahad")  # Your title bar!
 clock = pygame.time.Clock()
 
